@@ -22,7 +22,7 @@ Every stage commits a file the next stage reads:
 - `evals/` — eval sets and expected outputs (not yet created)
 - `docs/` — `intent.md`, `spec.md`, `plan.md`, review records
 
-The Desk and mapper have no automated tests yet. Update this list as the repo grows.
+Tests: `npm test` in `desk/` runs the mapper's suite (`desk/src/mapper/tests/`); the rest of the Desk has no tests yet. Update this list as the repo grows.
 
 ## Rules that are never broken
 

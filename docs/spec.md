@@ -1,7 +1,7 @@
 # Spec: Collateral Mobility Desk — ready for design partners
 
 - **Owner:** Christopher Mensah
-- **Status:** Draft for review (Gate 2)
+- **Status:** Signed off by Christopher Mensah, 2026-11-29 (Gate 2 passed)
 - **Date:** 2026-11-29
 - **Reads:** [`intent.md`](intent.md) (signed off 2026-11-18)
 - **Based on code:** `desk/` from the AI Studio export; `agent/` v0.2 (71 passing checks)
@@ -27,7 +27,7 @@ This spec covers the current increment: about 4 weeks to make the prototype safe
 | 12 | Hosting and data | Open server; `/api/zip-base64` serves a source zip with `Access-Control-Allow-Origin: *` | Login, remove the zip routes in partner mode, data note (§8) |
 | 13 | Present mode | Isolated: runs on the built-in schedule and restores the imported one on exit | Test it (§10) |
 | 14 | Business-case screen | Not built | Build it (§9) |
-| 15 | Automated tests | Agent: 71 checks pass (`npm test`), covering CDM rules, validation scenarios, postings, extraction and audit hashes. Desk and mapper: **none** | Add Desk and mapper suites; extend the agent's (§10) |
+| 15 | Automated tests | Agent: 71 checks pass (`npm test`), covering CDM rules, validation scenarios, postings, extraction and audit hashes. Mapper: 15 tests in `desk/src/mapper/tests/` (13 pass, 2 skipped: the FINOS samples need a CDM checkout, and the asset-registry sample is missing). Rest of the Desk: **none** | Add Desk suites; un-skip the mapper's two; extend the agent's (§10) |
 
 ## 2. Approved-schedule file format (v1)
 
@@ -233,7 +233,7 @@ A new screen comparing today's process with the Desk for one VM call, with assum
 
 ## 10. Tests
 
-The agent has a test harness (`npx tsx tests/logic.test.ts`, 71 checks passing at import). The Desk has none. Add the same lightweight harness to `desk/`, so `npm test` works in both, and run both in CI on every push. New agent checks go into the existing harness.
+`npm test` works in both apps. The agent runs `tests/logic.test.ts` (71 checks passing). The Desk runs `node:test` suites under `tsx --test`, starting with the mapper's 15 tests (13 pass, 2 skipped). New Desk suites use `node:test`, and both apps run in CI on every push.
 
 | Suite | Contents | Pass bar |
 | --- | --- | --- |
@@ -259,11 +259,11 @@ The agent has a test harness (`npx tsx tests/logic.test.ts`, 71 checks passing a
 
 ## 12. Open questions for Gate 2
 
-1. **Mapper tests.** Agent v0.2 brings 71 checks (the brief cites 81). The mapper's 15 tests are still missing from the Desk export. Are they in the standalone mapper project? If so, add them before week 1.
+1. **Mapper tests: resolved.** The 15 tests are in `desk/src/mapper/tests/`. Two are skipped: the FINOS-samples test needs `CDM_REPO` pointing at a CDM checkout, and the two-formats test needs `samples/collateral-desk-asset-registry.json`, which wasn't in the export.
 2. **Agent export.** v0.2 still downloads the bare schedule, not the sealed package, so §2.6 stands. Was a sealed export built in another chat that isn't in this zip?
 3. **Login:** a shared password for the demo, or OIDC from the start?
 4. **Business-case defaults:** are these illustrative figures reasonable, or should the screen start empty?
 
 ## Sign-off
 
-- [ ] Christopher: this spec is right and fits the 4-week increment
+- [x] Christopher: this spec is right and fits the 4-week increment (2026-11-29)
