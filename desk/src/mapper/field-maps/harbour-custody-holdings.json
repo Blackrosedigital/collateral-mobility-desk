@@ -1,0 +1,23 @@
+{
+  "name": "harbour-custody-holdings",
+  "format": "csv",
+  "fields": {
+    "isin": "ISIN",
+    "name": "Security Description",
+    "kind": "Asset Class",
+    "currency": "Ccy",
+    "quantity": "Nominal / Units",
+    "marketValue": "Market Value GBP",
+    "maturityDate": "Maturity",
+    "issuerType": "Issuer Type",
+    "issuerCountry": "Issuer Country",
+    "status": "Settlement Status",
+    "settlementNetwork": "Network",
+    "tokenIssuer": "Token Issuer",
+    "underlyingIssuer": "Underlying Issuer",
+    "custodyModel": "Custody",
+    "finalityPoint": "Finality",
+    "cashLegType": "Cash Leg",
+    "operatingHours": "Hours"
+  }
+}

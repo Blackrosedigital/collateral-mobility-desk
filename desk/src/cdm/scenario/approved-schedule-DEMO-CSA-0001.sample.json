@@ -1,0 +1,399 @@
+{
+  "format": "clause-to-cdm.approved-schedule",
+  "formatVersion": 1,
+  "_note": "Illustrative — not market data, not ISDA wording. Not legal advice.",
+  "agreementId": "DEMO-CSA-0001",
+  "approval": {
+    "status": "APPROVED",
+    "reviewer": "Christopher Mensah (Collateral Operations)",
+    "approvedAt": "2026-10-09T08:02:06.000Z",
+    "auditEventSeq": 3,
+    "auditEventHash": "f7571bf9e61edb37068d9295fdb8ed36b12ffc02c9cb0963beb47a2050a55ef2"
+  },
+  "provenance": {
+    "runId": "RUN-REC-20261009-001",
+    "extractionSource": "recorded",
+    "model": "models/gemini-3.8-flash",
+    "clauseSha256": "c121bf661e69793733329f6b3e95ed4f045d7f51b4994ff5fa30dbd3cf6ce7d5",
+    "auditHeadHash": "f7571bf9e61edb37068d9295fdb8ed36b12ffc02c9cb0963beb47a2050a55ef2"
+  },
+  "eligibleCollateralSchedule": {
+    "identifier": [
+      {
+        "issuer": {
+          "value": "Northbank/Meridian (illustrative)"
+        },
+        "assignedIdentifier": [
+          {
+            "identifier": {
+              "value": "ECS-NB-MER-2026-001"
+            }
+          }
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "collateralCriteria": {
+          "AllCriteria": {
+            "allCriteria": [
+              {
+                "AssetType": {
+                  "assetType": "CASH"
+                }
+              },
+              {
+                "CurrencyCodeEnum": "GBP"
+              }
+            ]
+          }
+        },
+        "restrictTo": "VARIATION_MARGIN",
+        "treatment": {
+          "isIncluded": true,
+          "valuationTreatment": {
+            "haircutPercentage": 0
+          }
+        }
+      },
+      {
+        "collateralCriteria": {
+          "AllCriteria": {
+            "allCriteria": [
+              {
+                "AssetType": {
+                  "assetType": "SECURITY",
+                  "securityType": "DEBT"
+                }
+              },
+              {
+                "CollateralIssuerType": {
+                  "issuerType": "SOVEREIGN_CENTRAL_BANK"
+                }
+              },
+              {
+                "IssuerCountryOfOrigin": {
+                  "issuerCountryOfOrigin": "GB"
+                }
+              },
+              {
+                "CurrencyCodeEnum": "GBP"
+              },
+              {
+                "AssetMaturity": {
+                  "maturityRange": {
+                    "upperBound": {
+                      "inclusive": false,
+                      "period": {
+                        "period": "Y",
+                        "periodMultiplier": 1
+                      }
+                    }
+                  },
+                  "maturityType": "REMAINING_MATURITY"
+                }
+              }
+            ]
+          }
+        },
+        "restrictTo": "VARIATION_MARGIN",
+        "treatment": {
+          "isIncluded": true,
+          "valuationTreatment": {
+            "haircutPercentage": 0.005
+          }
+        }
+      },
+      {
+        "collateralCriteria": {
+          "AllCriteria": {
+            "allCriteria": [
+              {
+                "AssetType": {
+                  "assetType": "SECURITY",
+                  "securityType": "DEBT"
+                }
+              },
+              {
+                "CollateralIssuerType": {
+                  "issuerType": "SOVEREIGN_CENTRAL_BANK"
+                }
+              },
+              {
+                "IssuerCountryOfOrigin": {
+                  "issuerCountryOfOrigin": "GB"
+                }
+              },
+              {
+                "CurrencyCodeEnum": "GBP"
+              },
+              {
+                "AssetMaturity": {
+                  "maturityRange": {
+                    "lowerBound": {
+                      "inclusive": true,
+                      "period": {
+                        "period": "Y",
+                        "periodMultiplier": 1
+                      }
+                    },
+                    "upperBound": {
+                      "inclusive": true,
+                      "period": {
+                        "period": "Y",
+                        "periodMultiplier": 5
+                      }
+                    }
+                  },
+                  "maturityType": "REMAINING_MATURITY"
+                }
+              }
+            ]
+          }
+        },
+        "restrictTo": "VARIATION_MARGIN",
+        "treatment": {
+          "isIncluded": true,
+          "valuationTreatment": {
+            "haircutPercentage": 0.01
+          }
+        }
+      },
+      {
+        "collateralCriteria": {
+          "AllCriteria": {
+            "allCriteria": [
+              {
+                "AssetType": {
+                  "assetType": "SECURITY",
+                  "securityType": "DEBT"
+                }
+              },
+              {
+                "CollateralIssuerType": {
+                  "issuerType": "SOVEREIGN_CENTRAL_BANK"
+                }
+              },
+              {
+                "IssuerCountryOfOrigin": {
+                  "issuerCountryOfOrigin": "GB"
+                }
+              },
+              {
+                "CurrencyCodeEnum": "GBP"
+              },
+              {
+                "AssetMaturity": {
+                  "maturityRange": {
+                    "lowerBound": {
+                      "inclusive": false,
+                      "period": {
+                        "period": "Y",
+                        "periodMultiplier": 5
+                      }
+                    },
+                    "upperBound": {
+                      "inclusive": true,
+                      "period": {
+                        "period": "Y",
+                        "periodMultiplier": 10
+                      }
+                    }
+                  },
+                  "maturityType": "REMAINING_MATURITY"
+                }
+              }
+            ]
+          }
+        },
+        "restrictTo": "VARIATION_MARGIN",
+        "treatment": {
+          "isIncluded": true,
+          "valuationTreatment": {
+            "haircutPercentage": 0.02
+          }
+        }
+      },
+      {
+        "collateralCriteria": {
+          "AllCriteria": {
+            "allCriteria": [
+              {
+                "AssetType": {
+                  "assetType": "SECURITY",
+                  "securityType": "DEBT"
+                }
+              },
+              {
+                "CollateralIssuerType": {
+                  "issuerType": "SOVEREIGN_CENTRAL_BANK"
+                }
+              },
+              {
+                "IssuerCountryOfOrigin": {
+                  "issuerCountryOfOrigin": "GB"
+                }
+              },
+              {
+                "CurrencyCodeEnum": "GBP"
+              },
+              {
+                "AssetMaturity": {
+                  "maturityRange": {
+                    "lowerBound": {
+                      "inclusive": false,
+                      "period": {
+                        "period": "Y",
+                        "periodMultiplier": 10
+                      }
+                    }
+                  },
+                  "maturityType": "REMAINING_MATURITY"
+                }
+              }
+            ]
+          }
+        },
+        "restrictTo": "VARIATION_MARGIN",
+        "treatment": {
+          "isIncluded": true,
+          "valuationTreatment": {
+            "haircutPercentage": 0.04
+          }
+        }
+      },
+      {
+        "collateralCriteria": {
+          "AllCriteria": {
+            "allCriteria": [
+              {
+                "AssetType": {
+                  "assetType": "SECURITY",
+                  "securityType": "FUND",
+                  "fundType": "MONEY_MARKET_FUND"
+                }
+              },
+              {
+                "CurrencyCodeEnum": "GBP"
+              }
+            ]
+          }
+        },
+        "restrictTo": "VARIATION_MARGIN",
+        "treatment": {
+          "isIncluded": true,
+          "valuationTreatment": {
+            "haircutPercentage": 0.02
+          },
+          "concentrationLimit": [
+            {
+              "percentageLimit": {
+                "upperBound": {
+                  "number": 0.5,
+                  "inclusive": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "tokenisationExtension": {
+    "_note": "Proposed extension — not part of CDM.",
+    "settlementNetwork": "DEMO-LEDGER-1",
+    "custodian": "Harbour Custody",
+    "custodyModel": {
+      "wallet": "SEGREGATED",
+      "transferMode": "TITLE_TRANSFER_ON_LEDGER"
+    }
+  },
+  "exclusions": {
+    "indexLinkedGilts": true
+  },
+  "citations": [
+    {
+      "path": "criteria[0].treatment.valuationTreatment.valuationPercentage",
+      "clauseRef": "(a)",
+      "quote": "Cash denominated in Pounds Sterling (GBP): Valuation Percentage 100%.",
+      "value": 100,
+      "reviewStatus": "approved"
+    },
+    {
+      "path": "criteria[1].treatment.valuationTreatment.valuationPercentage",
+      "clauseRef": "(a)(i)",
+      "quote": "(i) with remaining maturity of less than one year: Valuation Percentage 99.5%;",
+      "value": 99.5,
+      "reviewStatus": "approved"
+    },
+    {
+      "path": "criteria[2].treatment.valuationTreatment.valuationPercentage",
+      "clauseRef": "(a)(ii)",
+      "quote": "(ii) with remaining maturity of not less than one year and not more than five years: Valuation Percentage 99%;",
+      "value": 99,
+      "reviewStatus": "approved"
+    },
+    {
+      "path": "criteria[3].treatment.valuationTreatment.valuationPercentage",
+      "clauseRef": "(a)(iii)",
+      "quote": "(iii) with remaining maturity of more than five years and not more than ten years: Valuation Percentage 98%;",
+      "value": 98,
+      "reviewStatus": "approved"
+    },
+    {
+      "path": "criteria[4].treatment.valuationTreatment.valuationPercentage",
+      "clauseRef": "(a)(iv)",
+      "quote": "(iv) with remaining maturity of more than ten years: Valuation Percentage 96%.",
+      "value": 96,
+      "reviewStatus": "approved"
+    },
+    {
+      "path": "criteria[5].treatment.valuationTreatment.valuationPercentage",
+      "clauseRef": "(a)(v)",
+      "quote": "(v) Shares or units in money market funds denominated in GBP: Valuation Percentage 98%.",
+      "value": 98,
+      "reviewStatus": "approved"
+    },
+    {
+      "path": "criteria[5].treatment.concentrationLimit[0].percentageLimit.upperBound.number",
+      "clauseRef": "(c)",
+      "quote": "Money Market Fund holdings (clause (a)(v)) shall be subject to a concentration limit not exceeding 50%",
+      "value": 0.5,
+      "reviewStatus": "approved"
+    },
+    {
+      "path": "exclusions.indexLinkedGilts",
+      "clauseRef": "(d)",
+      "quote": "Index-linked gilt securities (including index-linked bonds issued by the United Kingdom sovereign) are expressly excluded and shall not constitute Eligible Collateral.",
+      "value": "EXCLUDED",
+      "reviewStatus": "approved"
+    },
+    {
+      "path": "extension.settlementNetwork",
+      "clauseRef": "(b)(1)",
+      "quote": "(1) Settlement Network: Tokens must be held and transferred on the approved distributed ledger DEMO-LEDGER-1;",
+      "value": "DEMO-LEDGER-1",
+      "reviewStatus": "approved"
+    },
+    {
+      "path": "extension.custodian",
+      "clauseRef": "(b)(2)",
+      "quote": "(2) Custodian: Harbour Custody must act as the appointed custodian and tokenisation agent;",
+      "value": "Harbour Custody",
+      "reviewStatus": "approved"
+    },
+    {
+      "path": "extension.custodyModel.transferMode",
+      "clauseRef": "(b)(3)",
+      "quote": "(3) Holding and Transfer: Direct title transfer on-ledger within a legally segregated wallet structure.",
+      "value": "TITLE_TRANSFER_ON_LEDGER",
+      "reviewStatus": "approved"
+    }
+  ],
+  "integrity": {
+    "algorithm": "SHA-256",
+    "canonicalisation": "JSON, object keys sorted recursively, no whitespace, undefined dropped",
+    "scheduleSha256": "80c91b022b5be4f19b003a02886d522523238c79c497fa9affa34f97ac00ec68",
+    "packageSha256": "064f610da40fa4a2184d37904115c19e427d1df1331798092343cd805166411c"
+  }
+}

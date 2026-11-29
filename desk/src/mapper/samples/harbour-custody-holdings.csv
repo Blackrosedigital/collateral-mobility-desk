@@ -1,0 +1,10 @@
+Account,ISIN,Security Description,Asset Class,Ccy,Nominal / Units,Market Value GBP,Maturity,Issuer Type,Issuer Country,Settlement Status,Network,Token Issuer,Underlying Issuer,Custody,Finality,Cash Leg,Hours
+NB-VM-01,,GBP cash,CASH,GBP,25000000,25000000,,,,Settled,,,,,,,
+NB-VM-01,GB00GLT20275,UK Treasury 2027 (illustrative),GILT,GBP,40000000,39120000,2027-07-22,GOVT,GB,Settled,,,,,,,
+NB-VM-01,GB00GLT20291,UK Treasury 2029 tokenised (illustrative),GILT,GBP,60000000,57300000,2029-07-22,GOVT,GB,Settled,Ledger A,Northbank Digital Securities,UK Debt Management Office,Custodian-held,On-ledger transfer,Tokenised deposit,24x7
+NB-VM-01,GB00GLT20333,UK Treasury 2033 (illustrative),GILT,GBP,30000000,27150000,2033-10-31,GOVT,GB,Pending,,,,,,,
+NB-VM-01,GB00GLT20549,UK Treasury 2054 (illustrative),GILT,GBP,50000000,31500000,2054-01-31,GOVT,GB,Settled,,,,,,,
+NB-VM-01,IE00TMMF0010,Sterling Liquidity MMF tokenised units (illustrative),MMF,GBP,45000000,45000000,,FUND,IE,Settled,Ledger A,Fund Token Agent Ltd,Sterling Liquidity Fund plc,Direct holding,On-ledger transfer,Tokenised deposit,24x7
+NB-VM-01,IE00TETF0013,UK Gilt Index ETF tokenised (illustrative),ETF,GBP,1000000,9800000,,FUND,IE,Settled,Ledger B,ETF Token Agent Ltd,Gilt Index ETF plc,Omnibus,On-ledger transfer,Stablecoin,24x7
+NB-VM-01,GB00EQTY0018,UK equity holding (illustrative),EQUITY,GBP,200000,4100000,,CORPORATE,GB,Settled,,,,,,,
+NB-VM-01,GB00GLT20304,UK Treasury 2030 (mistyped ISIN),GILT,GBP,10000000,9600000,2030-12-07,GOVT,GB,Settled,,,,,,,

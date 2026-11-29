@@ -1,0 +1,84 @@
+{
+  "_note": "Constructed for the prototype: FINOS publishes no margin-call sample. Type, field and enum names follow CDM master (commit 9e036949); enum values use the UPPER_SNAKE_CASE convention of FINOS JSON samples; some metadata wrappers are simplified. Illustrative values.",
+  "cdmType": "MarginCallIssuance",
+  "value": {
+    "instructionType": {
+      "callType": "MARGIN_CALL"
+    },
+    "party": [
+      {
+        "name": {
+          "value": "Northbank Pension Scheme"
+        },
+        "partyId": [
+          {
+            "identifier": {
+              "value": "DEMO-LEI-NORTHBANK"
+            },
+            "identifierType": "LEI"
+          }
+        ]
+      },
+      {
+        "name": {
+          "value": "Meridian Bank Plc"
+        },
+        "partyId": [
+          {
+            "identifier": {
+              "value": "DEMO-LEI-MERIDIAN"
+            },
+            "identifierType": "LEI"
+          }
+        ]
+      }
+    ],
+    "callIdentifier": {
+      "assignedIdentifier": [
+        {
+          "identifier": "MC-20261002-001"
+        }
+      ]
+    },
+    "callAgreementType": {
+      "agreementType": "CREDIT_SUPPORT_AGREEMENT",
+      "creditSupportAgreementType": {
+        "value": "CREDIT_SUPPORT_ANNEX"
+      },
+      "creditSupportAgreementMarginType": "VARIATION_MARGIN"
+    },
+    "agreementMinimumTransferAmount": {
+      "unit": {
+        "currency": {
+          "value": "GBP"
+        }
+      },
+      "value": 500000
+    },
+    "agreementThreshold": {
+      "unit": {
+        "currency": {
+          "value": "GBP"
+        }
+      },
+      "value": 0
+    },
+    "agreementRounding": {
+      "unit": {
+        "currency": {
+          "value": "GBP"
+        }
+      },
+      "value": 10000
+    },
+    "regMarginType": "VM",
+    "callAmountInBaseCurrency": {
+      "unit": {
+        "currency": {
+          "value": "GBP"
+        }
+      },
+      "value": 180000000
+    }
+  }
+}

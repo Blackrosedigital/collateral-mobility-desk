@@ -1,0 +1,9 @@
+rule_id,include,asset_type,issuer_type,issuer_countries,currencies,min_maturity_years,max_maturity_years,haircut,fx_haircut,concentration_limit,applies_to,margin_type
+1,yes,cash,,,GBP,,,0%,,,party1,VM
+2,yes,cash,,,USD|EUR,,,0%,8%,,party1,VM
+3,yes,gilt,sovereign,GB,GBP,,0.5,0.5%,,,party1,VM
+4,yes,gilt,sovereign,GB,GBP,0.5,5,2%,,,party1,VM
+5,yes,gilt,sovereign,GB,GBP,5,10,4%,,,party1,VM
+6,yes,gilt,sovereign,UK,GBP,10,30,7%,,,party1,VM
+7,yes,money market fund,fund,GB|IE,GBP,,,2,,25,party1,VM
+8,no,equity,,,,,,,,,party1,VM

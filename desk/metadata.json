@@ -1,0 +1,9 @@
+{
+  "name": "Collateral Mobility Desk",
+  "description": "Out-of-hours tokenised variation margin (VM) settlement simulator for OTC derivatives under ISDA Master Agreement and English-law VM CSA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
+

@@ -1,0 +1,6 @@
+{
+  "name": "Clause-to-CDM Agent",
+  "description": "AI-assisted extraction simulator turning CSA eligibility elections into CDM-aligned schedules enforced on tokenised collateral ledgers with human-in-the-loop review.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

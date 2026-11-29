@@ -1,0 +1,28 @@
+{
+  "name": "collateral-desk-asset-registry",
+  "format": "json",
+  "recordsPath": "assets",
+  "fields": {
+    "id": "id",
+    "isin": "isin",
+    "name": "label",
+    "kind": "assetClass",
+    "currency": "ccy",
+    "maturityDate": "maturity",
+    "issuerType": "issuer.type",
+    "issuerCountry": "issuer.country",
+    "quantity": "holding.units",
+    "marketValue": "holding.valueGbp",
+    "status": "holding.state",
+    "settlementNetwork": "token.network",
+    "tokenIssuer": "token.issuer",
+    "underlyingIssuer": "issuer.name",
+    "custodyModel": "token.custody",
+    "finalityPoint": "token.finality",
+    "cashLegType": "token.cashLeg",
+    "operatingHours": "token.hours"
+  },
+  "valueMaps": {
+    "kind": { "tokenised-mmf": "mmf", "tokenised-gilt": "gilt" }
+  }
+}

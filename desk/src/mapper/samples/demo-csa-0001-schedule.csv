@@ -1,0 +1,7 @@
+rule_id,include,asset_type,issuer_type,issuer_countries,currencies,min_maturity_years,max_maturity_years,min_maturity_inclusive,max_maturity_inclusive,haircut,concentration_limit,margin_type
+(a) cash,yes,cash,,,GBP,,,,,0%,,VM
+(a)(i),yes,gilt,sovereign,GB,GBP,,1,,no,0.5%,,VM
+(a)(ii),yes,gilt,sovereign,GB,GBP,1,5,yes,yes,1%,,VM
+(a)(iii),yes,gilt,sovereign,GB,GBP,5,10,no,yes,2%,,VM
+(a)(iv),yes,gilt,sovereign,GB,GBP,10,,no,,4%,,VM
+(a)(v),yes,mmf,,,GBP,,,,,2%,50%,VM

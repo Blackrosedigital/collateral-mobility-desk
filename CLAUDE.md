@@ -16,14 +16,13 @@ Every stage commits a file the next stage reads:
 
 ## Repo layout
 
-- `desk/` — the Collateral Mobility Desk app (prototype carried over from AI Studio)
-- `mapper/` — cdm-collateral-mapper (TypeScript)
-- `agent/` — Clause-to-CDM agent
-- `extension/` — tokenisation extension, kept apart from CDM
-- `evals/` — eval sets and expected outputs
+- `desk/` — the Collateral Mobility Desk app (React + Vite + Express, exported from AI Studio). The cdm-collateral-mapper lives inside it at `desk/src/mapper/`; the schedule import verifier at `desk/src/cdm/import/`.
+- `agent/` — Clause-to-CDM agent (React + Vite + Express), snapshot of `Blackrosedigital/Clause-to-CDM-Agent-Prtotype` at commit b1ce2ce
+- `extension/` — tokenisation extension, kept apart from CDM (today it lives at `desk/src/cdm/extension/`)
+- `evals/` — eval sets and expected outputs (not yet created)
 - `docs/` — `intent.md`, `spec.md`, `plan.md`, review records
 
-Update this list as the repo grows.
+Neither app has an automated test suite yet. Update this list as the repo grows.
 
 ## Rules that are never broken
 

@@ -1,0 +1,25 @@
+{
+  "name": "demo-csa-0001-holdings",
+  "format": "csv",
+  "fields": {
+    "isin": "ISIN",
+    "name": "Description",
+    "kind": "Asset Class",
+    "currency": "Ccy",
+    "quantity": "Units",
+    "marketValue": "Market Value GBP",
+    "maturityDate": "Maturity",
+    "issuerType": "Issuer Type",
+    "issuerCountry": "Issuer Country",
+    "status": "Status",
+    "settlementNetwork": "Network",
+    "custodian": "Custodian",
+    "transferMode": "Transfer Mode",
+    "custodyModel": "Custody Model",
+    "finalityPoint": "Finality",
+    "tokenIssuer": "Token Issuer",
+    "underlyingIssuer": "Underlying Issuer",
+    "cashLegType": "Cash Leg",
+    "operatingHours": "Hours"
+  }
+}

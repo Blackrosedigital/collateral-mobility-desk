@@ -1,0 +1,278 @@
+{
+  "identifier": [
+    {
+      "issuer": "Northbank/Meridian (illustrative)",
+      "assignedIdentifier": [
+        {
+          "identifier": "ECS-NB-MER-2026-001"
+        }
+      ]
+    }
+  ],
+  "criteria": [
+    {
+      "collateralCriteria": {
+        "AllCriteria": {
+          "allCriteria": [
+            {
+              "AssetType": {
+                "assetType": "CASH"
+              }
+            },
+            {
+              "CurrencyCodeEnum": "GBP"
+            }
+          ]
+        }
+      },
+      "restrictTo": "VARIATION_MARGIN",
+      "treatment": {
+        "isIncluded": true,
+        "valuationTreatment": {
+          "haircutPercentage": 0
+        }
+      }
+    },
+    {
+      "collateralCriteria": {
+        "AllCriteria": {
+          "allCriteria": [
+            {
+              "AssetType": {
+                "assetType": "SECURITY",
+                "securityType": "DEBT"
+              }
+            },
+            {
+              "CollateralIssuerType": {
+                "issuerType": "SOVEREIGN_CENTRAL_BANK"
+              }
+            },
+            {
+              "IssuerCountryOfOrigin": {
+                "issuerCountryOfOrigin": "GB"
+              }
+            },
+            {
+              "CurrencyCodeEnum": "GBP"
+            },
+            {
+              "AssetMaturity": {
+                "maturityRange": {
+                  "upperBound": {
+                    "inclusive": false,
+                    "period": {
+                      "period": "Y",
+                      "periodMultiplier": 1
+                    }
+                  }
+                },
+                "maturityType": "REMAINING_MATURITY"
+              }
+            }
+          ]
+        }
+      },
+      "restrictTo": "VARIATION_MARGIN",
+      "treatment": {
+        "isIncluded": true,
+        "valuationTreatment": {
+          "haircutPercentage": 0.005
+        }
+      }
+    },
+    {
+      "collateralCriteria": {
+        "AllCriteria": {
+          "allCriteria": [
+            {
+              "AssetType": {
+                "assetType": "SECURITY",
+                "securityType": "DEBT"
+              }
+            },
+            {
+              "CollateralIssuerType": {
+                "issuerType": "SOVEREIGN_CENTRAL_BANK"
+              }
+            },
+            {
+              "IssuerCountryOfOrigin": {
+                "issuerCountryOfOrigin": "GB"
+              }
+            },
+            {
+              "CurrencyCodeEnum": "GBP"
+            },
+            {
+              "AssetMaturity": {
+                "maturityRange": {
+                  "lowerBound": {
+                    "inclusive": false,
+                    "period": {
+                      "period": "Y",
+                      "periodMultiplier": 1
+                    }
+                  },
+                  "upperBound": {
+                    "inclusive": true,
+                    "period": {
+                      "period": "Y",
+                      "periodMultiplier": 5
+                    }
+                  }
+                },
+                "maturityType": "REMAINING_MATURITY"
+              }
+            }
+          ]
+        }
+      },
+      "restrictTo": "VARIATION_MARGIN",
+      "treatment": {
+        "isIncluded": true,
+        "valuationTreatment": {
+          "haircutPercentage": 0.01
+        }
+      }
+    },
+    {
+      "collateralCriteria": {
+        "AllCriteria": {
+          "allCriteria": [
+            {
+              "AssetType": {
+                "assetType": "SECURITY",
+                "securityType": "DEBT"
+              }
+            },
+            {
+              "CollateralIssuerType": {
+                "issuerType": "SOVEREIGN_CENTRAL_BANK"
+              }
+            },
+            {
+              "IssuerCountryOfOrigin": {
+                "issuerCountryOfOrigin": "GB"
+              }
+            },
+            {
+              "CurrencyCodeEnum": "GBP"
+            },
+            {
+              "AssetMaturity": {
+                "maturityRange": {
+                  "lowerBound": {
+                    "inclusive": false,
+                    "period": {
+                      "period": "Y",
+                      "periodMultiplier": 5
+                    }
+                  },
+                  "upperBound": {
+                    "inclusive": true,
+                    "period": {
+                      "period": "Y",
+                      "periodMultiplier": 10
+                    }
+                  }
+                },
+                "maturityType": "REMAINING_MATURITY"
+              }
+            }
+          ]
+        }
+      },
+      "restrictTo": "VARIATION_MARGIN",
+      "treatment": {
+        "isIncluded": true,
+        "valuationTreatment": {
+          "haircutPercentage": 0.02
+        }
+      }
+    },
+    {
+      "collateralCriteria": {
+        "AllCriteria": {
+          "allCriteria": [
+            {
+              "AssetType": {
+                "assetType": "SECURITY",
+                "securityType": "DEBT"
+              }
+            },
+            {
+              "CollateralIssuerType": {
+                "issuerType": "SOVEREIGN_CENTRAL_BANK"
+              }
+            },
+            {
+              "IssuerCountryOfOrigin": {
+                "issuerCountryOfOrigin": "GB"
+              }
+            },
+            {
+              "CurrencyCodeEnum": "GBP"
+            },
+            {
+              "AssetMaturity": {
+                "maturityRange": {
+                  "lowerBound": {
+                    "inclusive": false,
+                    "period": {
+                      "period": "Y",
+                      "periodMultiplier": 10
+                    }
+                  }
+                },
+                "maturityType": "REMAINING_MATURITY"
+              }
+            }
+          ]
+        }
+      },
+      "restrictTo": "VARIATION_MARGIN",
+      "treatment": {
+        "isIncluded": true,
+        "valuationTreatment": {
+          "haircutPercentage": 0.04
+        }
+      }
+    },
+    {
+      "collateralCriteria": {
+        "AllCriteria": {
+          "allCriteria": [
+            {
+              "AssetType": {
+                "assetType": "SECURITY",
+                "securityType": "FUND",
+                "fundType": "MONEY_MARKET_FUND"
+              }
+            },
+            {
+              "CurrencyCodeEnum": "GBP"
+            }
+          ]
+        }
+      },
+      "restrictTo": "VARIATION_MARGIN",
+      "treatment": {
+        "isIncluded": true,
+        "valuationTreatment": {
+          "haircutPercentage": 0.02
+        },
+        "concentrationLimit": [
+          {
+            "percentageLimit": {
+              "upperBound": {
+                "number": 0.5,
+                "inclusive": true
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

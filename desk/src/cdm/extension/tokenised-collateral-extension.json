@@ -1,0 +1,118 @@
+{
+  "_note": "PROPOSED EXTENSION — NOT PART OF ISDA CDM. CDM describes what an asset is, not how it is held or settled. These attributes sit alongside CDM objects, linked by asset identifier; CDM objects are left unchanged.",
+  "proposedCriterion": {
+    "name": "SettlementNetwork",
+    "description": "Proposed new CollateralCriteria choice so a schedule can say 'tokenised MMF, on approved ledgers only'.",
+    "example": {
+      "SettlementNetwork": {
+        "approvedNetworks": [
+          "DEMO-DLT-FMI-SANDBOX"
+        ]
+      }
+    }
+  },
+  "tokenisationProfiles": [
+    {
+      "assetIdentifier": "DEMO-MMF-SLF-TOK",
+      "settlementNetwork": "DEMO-DLT-FMI-SANDBOX",
+      "tokenStandard": "DEMO-FUND-TOKEN-v1",
+      "tokenIssuer": "Harbour Custody & Trust (tokenisation agent)",
+      "underlyingIssuer": "Sterling Liquidity Fund (illustrative)",
+      "custodyModel": {
+        "wallet": "SEGREGATED",
+        "transferMode": "TITLE_TRANSFER_ON_LEDGER"
+      },
+      "settlementFinalityPoint": "LEDGER_CONFIRMATION_PLUS_SFR_DESIGNATION",
+      "cashLegType": "TOKENISED_DEPOSIT",
+      "operatingHours": "24x7"
+    },
+    {
+      "assetIdentifier": "DEMO-GILT-2027-TOK",
+      "settlementNetwork": "DEMO-DLT-FMI-SANDBOX",
+      "tokenStandard": "DEMO-BOND-TOKEN-v1",
+      "tokenIssuer": "Harbour Custody & Trust (tokenisation agent)",
+      "underlyingIssuer": "HM Treasury (UK gilt, illustrative)",
+      "custodyModel": {
+        "wallet": "SEGREGATED",
+        "transferMode": "TITLE_TRANSFER_ON_LEDGER"
+      },
+      "settlementFinalityPoint": "LEDGER_CONFIRMATION_PLUS_SFR_DESIGNATION",
+      "cashLegType": "TOKENISED_DEPOSIT",
+      "operatingHours": "24x7"
+    },
+    {
+      "assetIdentifier": "DEMO-GILT-2029-TOK",
+      "settlementNetwork": "DEMO-DLT-FMI-SANDBOX",
+      "tokenStandard": "DEMO-BOND-TOKEN-v1",
+      "tokenIssuer": "Harbour Custody & Trust (tokenisation agent)",
+      "underlyingIssuer": "HM Treasury (UK gilt, illustrative)",
+      "custodyModel": {
+        "wallet": "SEGREGATED",
+        "transferMode": "TITLE_TRANSFER_ON_LEDGER"
+      },
+      "settlementFinalityPoint": "LEDGER_CONFIRMATION_PLUS_SFR_DESIGNATION",
+      "cashLegType": "TOKENISED_DEPOSIT",
+      "operatingHours": "24x7"
+    },
+    {
+      "assetIdentifier": "DEMO-GILT-2033-TOK",
+      "settlementNetwork": "DEMO-DLT-FMI-SANDBOX",
+      "tokenStandard": "DEMO-BOND-TOKEN-v1",
+      "tokenIssuer": "Harbour Custody & Trust (tokenisation agent)",
+      "underlyingIssuer": "HM Treasury (UK gilt, illustrative)",
+      "custodyModel": {
+        "wallet": "SEGREGATED",
+        "transferMode": "TITLE_TRANSFER_ON_LEDGER"
+      },
+      "settlementFinalityPoint": "LEDGER_CONFIRMATION_PLUS_SFR_DESIGNATION",
+      "cashLegType": "TOKENISED_DEPOSIT",
+      "operatingHours": "24x7"
+    },
+    {
+      "assetIdentifier": "DEMO-GILT-2054-TOK",
+      "settlementNetwork": "DEMO-DLT-FMI-SANDBOX",
+      "tokenStandard": "DEMO-BOND-TOKEN-v1",
+      "tokenIssuer": "Harbour Custody & Trust (tokenisation agent)",
+      "underlyingIssuer": "HM Treasury (UK gilt, illustrative)",
+      "custodyModel": {
+        "wallet": "SEGREGATED",
+        "transferMode": "TITLE_TRANSFER_ON_LEDGER"
+      },
+      "settlementFinalityPoint": "LEDGER_CONFIRMATION_PLUS_SFR_DESIGNATION",
+      "cashLegType": "TOKENISED_DEPOSIT",
+      "operatingHours": "24x7"
+    }
+  ],
+  "gapMap": [
+    {
+      "attribute": "settlementNetwork",
+      "why": "Eligibility may depend on which ledger the token sits on",
+      "hurdle": "Legal certainty; cross-border recognition"
+    },
+    {
+      "attribute": "tokenStandard / tokenIssuer vs underlyingIssuer",
+      "why": "Haircut and concentration may differ for the wrapper",
+      "hurdle": "Capital and margin treatment"
+    },
+    {
+      "attribute": "custodyModel",
+      "why": "A smart-contract lock must equal legal segregation",
+      "hurdle": "Custody and segregation"
+    },
+    {
+      "attribute": "settlementFinalityPoint",
+      "why": "When an on-ledger delivery moves from IN_TRANSIT_AMOUNT to SETTLED_AMOUNT",
+      "hurdle": "Legal certainty"
+    },
+    {
+      "attribute": "cashLegType",
+      "why": "Settlement risk on cash collateral and DvP for substitutions",
+      "hurdle": "Capital treatment"
+    },
+    {
+      "attribute": "operatingHours",
+      "why": "A weekend call only works if the asset and the ledger are live",
+      "hurdle": "24/7 risk management"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+Account,ISIN,Description,Asset Class,Ccy,Units,Market Value GBP,Maturity,Issuer Type,Issuer Country,Status,Network,Custodian,Transfer Mode,Custody Model,Finality,Token Issuer,Underlying Issuer,Cash Leg,Hours
+NB-VM-01,,GBP cash,cash,GBP,60800000,60800000,,,,Settled,,,,,,,,,
+NB-VM-01,IE00DEMOMMF7,Sterling Liquidity Fund token (illustrative),tokenised mmf,GBP,40000000,40000000,,fund,IE,Settled,DEMO-LEDGER-1,Harbour Custody,TITLE_TRANSFER_ON_LEDGER,Segregated wallet,On-ledger transfer,Harbour Custody,Sterling Liquidity Fund (illustrative),Tokenised deposit,24x7
+NB-VM-01,GB00DEMOG338,UK Treasury 2033 (illustrative),gilt,GBP,24000000,24000000,2033-09-24,govt,GB,Settled,,,,,,,,,

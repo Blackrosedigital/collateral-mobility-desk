@@ -1,0 +1,27 @@
+CREDIT SUPPORT ANNEX (2016 VM CSA) — DEMO-CSA-0001
+Between Northbank Pension Scheme ("Party A") and Meridian Bank Plc ("Party B")
+Dated: 15 January 2026
+Custodian: Harbour Custody
+Eligible Ledger: DEMO-LEDGER-1
+
+Illustrative — not market data, not ISDA wording.
+
+Paragraph 13. Elections and Modifications
+
+(a) Eligible Collateral and Valuation Percentages. The following items will qualify as "Eligible Collateral" for Variation Margin:
+Cash denominated in Pounds Sterling (GBP): Valuation Percentage 100%.
+Debt securities issued by the sovereign of the United Kingdom (HM Treasury / Gilts) denominated in GBP:
+(i) with remaining maturity of less than one year: Valuation Percentage 99.5%;
+(ii) with remaining maturity of not less than one year and not more than five years: Valuation Percentage 99%;
+(iii) with remaining maturity of not more than ten years: Valuation Percentage 98%;
+(iv) with remaining maturity of more than ten years: Valuation Percentage 96%.
+(v) Shares or units in money market funds denominated in GBP: Valuation Percentage 98%.
+
+(b) Token Conditions. Any tokenised fund or security units must satisfy all of the following conditions:
+(1) Settlement Network: Tokens must be held and transferred on the approved distributed ledger DEMO-LEDGER-1;
+(2) Custodian: Harbour Custody must act as the appointed custodian and tokenisation agent;
+(3) Holding and Transfer: Direct title transfer on-ledger within a legally segregated wallet structure.
+
+(c) Concentration Limits. Money Market Fund holdings (clause (a)(v)) shall be subject to a concentration limit not exceeding 50% of the aggregate eligible collateral posted under this Agreement.
+
+(d) Exclusions. Index-linked gilt securities (including index-linked bonds issued by the United Kingdom sovereign) are expressly excluded and shall not constitute Eligible Collateral.

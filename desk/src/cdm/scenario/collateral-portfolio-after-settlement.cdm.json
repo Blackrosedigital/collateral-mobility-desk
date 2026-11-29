@@ -1,0 +1,190 @@
+{
+  "_note": "Constructed for the prototype: FINOS publishes no margin-call sample. Type, field and enum names follow CDM master (commit 9e036949); enum values use the UPPER_SNAKE_CASE convention of FINOS JSON samples; some metadata wrappers are simplified. Illustrative values.",
+  "cdmType": "CollateralPortfolio",
+  "value": {
+    "portfolioIdentifier": {
+      "assignedIdentifier": [
+        {
+          "identifier": "PF-NB-MER-VM-001"
+        }
+      ]
+    },
+    "collateralPosition": [
+      {
+        "asset": {
+          "Instrument": {
+            "Security": {
+              "identifier": [
+                {
+                  "identifier": "DEMO-MMF-SLF-TOK",
+                  "identifierType": "OTHER"
+                }
+              ],
+              "assetType": "SECURITY",
+              "securityType": "FUND",
+              "fundType": "MONEY_MARKET_FUND"
+            }
+          }
+        },
+        "priceQuantity": [
+          {
+            "quantity": {
+              "value": 75000000,
+              "unit": {
+                "currency": "GBP"
+              }
+            }
+          }
+        ],
+        "treatment": {
+          "isIncluded": true,
+          "valuationTreatment": {
+            "haircutPercentage": 0.02
+          }
+        },
+        "collateralPositionStatus": "SETTLED_AMOUNT"
+      },
+      {
+        "asset": {
+          "Instrument": {
+            "Security": {
+              "identifier": [
+                {
+                  "identifier": "DEMO-GILT-2027-TOK",
+                  "identifierType": "OTHER"
+                }
+              ],
+              "assetType": "SECURITY",
+              "securityType": "DEBT"
+            }
+          }
+        },
+        "priceQuantity": [
+          {
+            "quantity": {
+              "value": 25000000,
+              "unit": {
+                "currency": "GBP"
+              }
+            }
+          }
+        ],
+        "treatment": {
+          "isIncluded": true,
+          "valuationTreatment": {
+            "haircutPercentage": 0.005
+          }
+        },
+        "collateralPositionStatus": "SETTLED_AMOUNT"
+      },
+      {
+        "asset": {
+          "Instrument": {
+            "Security": {
+              "identifier": [
+                {
+                  "identifier": "DEMO-GILT-2029-TOK",
+                  "identifierType": "OTHER"
+                }
+              ],
+              "assetType": "SECURITY",
+              "securityType": "DEBT"
+            }
+          }
+        },
+        "priceQuantity": [
+          {
+            "quantity": {
+              "value": 50000000,
+              "unit": {
+                "currency": "GBP"
+              }
+            }
+          }
+        ],
+        "treatment": {
+          "isIncluded": true,
+          "valuationTreatment": {
+            "haircutPercentage": 0.01
+          }
+        },
+        "collateralPositionStatus": "SETTLED_AMOUNT"
+      },
+      {
+        "asset": {
+          "Instrument": {
+            "Security": {
+              "identifier": [
+                {
+                  "identifier": "DEMO-GILT-2033-TOK",
+                  "identifierType": "OTHER"
+                }
+              ],
+              "assetType": "SECURITY",
+              "securityType": "DEBT"
+            }
+          }
+        },
+        "priceQuantity": [
+          {
+            "quantity": {
+              "value": 32790000,
+              "unit": {
+                "currency": "GBP"
+              }
+            }
+          }
+        ],
+        "treatment": {
+          "isIncluded": true,
+          "valuationTreatment": {
+            "haircutPercentage": 0.02
+          }
+        },
+        "collateralPositionStatus": "SETTLED_AMOUNT"
+      }
+    ],
+    "collateralBalance": [
+      {
+        "collateralBalanceStatus": "SETTLED_AMOUNT",
+        "haircutIndicator": "POST_HAIRCUT",
+        "amountBaseCurrency": {
+          "unit": {
+            "currency": {
+              "value": "GBP"
+            }
+          },
+          "value": 180009200
+        },
+        "payerReceiver": {
+          "payerPartyReference": {
+            "name": {
+              "value": "Northbank Pension Scheme"
+            },
+            "partyId": [
+              {
+                "identifier": {
+                  "value": "DEMO-LEI-NORTHBANK"
+                },
+                "identifierType": "LEI"
+              }
+            ]
+          },
+          "receiverPartyReference": {
+            "name": {
+              "value": "Meridian Bank Plc"
+            },
+            "partyId": [
+              {
+                "identifier": {
+                  "value": "DEMO-LEI-MERIDIAN"
+                },
+                "identifierType": "LEI"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
