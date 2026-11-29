@@ -92,6 +92,27 @@ export function runDeterministicValidation(
       }
     }
 
+    // Every stated value must carry a citation
+    const hasValue = proposal.currentValue !== null && proposal.currentValue !== undefined;
+    if (hasValue && !proposal.citation?.quote?.trim() && proposal.status !== 'edited' && !proposal.flags.includes('ABSENT_IN_CLAUSE')) {
+      issues.push({
+        code: 'CITATION_MISSING',
+        severity: 'BLOCK',
+        path: proposal.path,
+        message: `'${proposal.label}' has a value but no supporting quote from the clause. Edit to confirm or reject.`,
+      });
+    }
+
+    // Maturity band wording must be readable into bounds
+    if (proposal.category === 'Maturity Band' && proposal.maturityRange === null) {
+      issues.push({
+        code: 'MATURITY_NOT_READABLE',
+        severity: 'BLOCK',
+        path: proposal.path,
+        message: `Could not read the remaining-maturity range for '${proposal.citation.clauseRef}' from its quoted wording. Reject the band or correct the clause.`,
+      });
+    }
+
     // Check quote verbatim existence in clause text
     if (proposal.citation?.quote) {
       const q = proposal.citation.quote.trim();
@@ -143,9 +164,10 @@ export function runDeterministicValidation(
       if (mat?.maturityRange) {
         const lowerBound = mat.maturityRange.lowerBound;
         const upperBound = mat.maturityRange.upperBound;
-        const lower = lowerBound ? lowerBound.period.periodMultiplier : 0;
+        const yrs = (b: any) => b.period.periodMultiplier * ({ D: 1 / 365, W: 7 / 365, M: 1 / 12, Y: 1 } as any)[b.period.period ?? 'Y'];
+        const lower = lowerBound ? yrs(lowerBound) : 0;
         const lowerInc = lowerBound ? lowerBound.inclusive : true;
-        const upper = upperBound ? upperBound.period.periodMultiplier : 999;
+        const upper = upperBound ? yrs(upperBound) : 999;
         const upperInc = upperBound ? upperBound.inclusive : false;
 
         bands.push({
@@ -180,16 +202,26 @@ export function runDeterministicValidation(
         }
       }
     }
-  }
 
-  // Also check if variantId is e4-overlap and ensure the overlap is flagged explicitly
-  if (variantId === 'e4-overlap' && !issues.some(i => i.code === 'MATURITY_BAND_OVERLAP')) {
-    issues.push({
-      code: 'MATURITY_BAND_OVERLAP',
-      severity: 'BLOCK',
-      path: 'criteria[2]/criteria[3]',
-      message: 'Maturity bands for UK sovereign debt overlap between band (ii) (1Y to 5Y) and band (iii) (not more than 10Y: overlaps from 1Y to 5Y).',
-    });
+    // Check gaps between consecutive bands (e.g. 1Y excluded from both band (i) and band (ii))
+    const sorted = [...bands].sort((a, b) => a.lower - b.lower || a.upper - b.upper);
+    for (let i = 0; i + 1 < sorted.length; i++) {
+      const a = sorted[i];
+      const b = sorted[i + 1];
+      if (a.upper >= b.upper) continue; // contained band — handled by the overlap check
+      const openGap = a.upper < b.lower;
+      const pointGap = a.upper === b.lower && !a.upperInclusive && !b.lowerInclusive;
+      if (openGap || pointGap) {
+        issues.push({
+          code: 'MATURITY_BAND_GAP',
+          severity: 'BLOCK',
+          path: `criteria[${a.index}]/criteria[${b.index}]`,
+          message: pointGap
+            ? `Maturity of exactly ${a.upper}Y is covered by neither ${a.label} (upper bound exclusive) nor ${b.label} (lower bound exclusive).`
+            : `Maturities between ${a.upper}Y and ${b.lower}Y are covered by no band (${a.label} → ${b.label}).`,
+        });
+      }
+    }
   }
 
   return issues;

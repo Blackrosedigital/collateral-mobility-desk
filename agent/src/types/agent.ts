@@ -24,6 +24,8 @@ export interface FieldProposal {
   status: ProposalStatus;
   flags: string[];
   rejectionReason?: string;
+  /** Maturity bands only: bounds read from the cited clause wording (null = unreadable). */
+  maturityRange?: import('../extraction/clause-parser').MaturityRange | null;
 }
 
 export interface ExtensionData {
@@ -51,6 +53,9 @@ export interface ExtractionRun {
   extension: ExtensionData;
   rawResponse?: string;
   spec: EligibleCollateralSpecification;
+  /** Where the proposals came from: gemini_api, deterministic_parser, deterministic_after_api_error, recorded, local_offline */
+  source?: string;
+  apiError?: string;
 }
 
 export type IssueSeverity = 'BLOCK' | 'WARN';

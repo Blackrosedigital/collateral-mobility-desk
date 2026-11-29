@@ -4,7 +4,7 @@
 - **Status:** Draft for review (Gate 2)
 - **Date:** 2026-11-29
 - **Reads:** [`intent.md`](intent.md) (signed off 2026-11-18)
-- **Based on code at:** commit `1ac0495` (`desk/` from the AI Studio export, `agent/` from `Clause-to-CDM-Agent-Prtotype` at `b1ce2ce`)
+- **Based on code:** `desk/` from the AI Studio export; `agent/` v0.2 (71 passing checks)
 - **Next stage reads this:** `plan.md`
 
 This spec covers the current increment: about 4 weeks to make the prototype safe to show a design partner with anonymised real data. It describes what the code does today and what must change. Where today's code is right, the spec writes it down so tests can hold it in place.
@@ -27,7 +27,7 @@ This spec covers the current increment: about 4 weeks to make the prototype safe
 | 12 | Hosting and data | Open server; `/api/zip-base64` serves a source zip with `Access-Control-Allow-Origin: *` | Login, remove the zip routes in partner mode, data note (§8) |
 | 13 | Present mode | Isolated: runs on the built-in schedule and restores the imported one on exit | Test it (§10) |
 | 14 | Business-case screen | Not built | Build it (§9) |
-| 15 | Automated tests | **None** in either app | Add test suites (§10) |
+| 15 | Automated tests | Agent: 71 checks pass (`npm test`), covering CDM rules, validation scenarios, postings, extraction and audit hashes. Desk and mapper: **none** | Add Desk and mapper suites; extend the agent's (§10) |
 
 ## 2. Approved-schedule file format (v1)
 
@@ -233,7 +233,7 @@ A new screen comparing today's process with the Desk for one VM call, with assum
 
 ## 10. Tests
 
-Neither app has a test runner today. Add Vitest to `desk/` and `agent/`, with `npm test` in each, run in CI on every push.
+The agent has a test harness (`npx tsx tests/logic.test.ts`, 71 checks passing at import). The Desk has none. Add the same lightweight harness to `desk/`, so `npm test` works in both, and run both in CI on every push. New agent checks go into the existing harness.
 
 | Suite | Contents | Pass bar |
 | --- | --- | --- |
@@ -259,8 +259,8 @@ Neither app has a test runner today. Add Vitest to `desk/` and `agent/`, with `n
 
 ## 12. Open questions for Gate 2
 
-1. **Missing tests.** The product brief cites 81 agent tests and 15 mapper tests, but neither export contains any. Are they somewhere else? If so, add them to the repo before week 1.
-2. **Agent version.** The brief says the agent already exports a hash-sealed file; the GitHub version doesn't. Is there a newer agent in AI Studio?
+1. **Mapper tests.** Agent v0.2 brings 71 checks (the brief cites 81). The mapper's 15 tests are still missing from the Desk export. Are they in the standalone mapper project? If so, add them before week 1.
+2. **Agent export.** v0.2 still downloads the bare schedule, not the sealed package, so §2.6 stands. Was a sealed export built in another chat that isn't in this zip?
 3. **Login:** a shared password for the demo, or OIDC from the start?
 4. **Business-case defaults:** are these illustrative figures reasonable, or should the screen start empty?
 

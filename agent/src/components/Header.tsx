@@ -1,7 +1,7 @@
 import React from 'react';
 import { useAgent } from '../context/AgentContext';
 import { formatSimulatedTime, getStageTimestamp } from '../utils/clock';
-import { Clock, ShieldCheck, PlayCircle, RotateCcw, Sun, Moon, Database } from 'lucide-react';
+import { Clock, ShieldCheck, PlayCircle, RotateCcw, Sun, Moon, Database, Download } from 'lucide-react';
 
 export const Header: React.FC = () => {
   const {
@@ -72,6 +72,17 @@ export const Header: React.FC = () => {
               <ShieldCheck className="w-4 h-4 text-emerald-500" />
               <span>Audit Trail ({auditEvents.length})</span>
             </button>
+
+            {/* Download Version Archive Button */}
+            <a
+              href="/api/download/zip"
+              download="clause-to-cdm-agent-v0.zip"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700 transition-colors"
+              title="Download complete version ZIP archive (code, scenarios, golden schedule)"
+            >
+              <Download className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              <span>Download v0 (ZIP)</span>
+            </a>
 
             {/* Theme Toggle */}
             <button

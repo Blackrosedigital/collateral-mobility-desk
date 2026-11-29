@@ -164,7 +164,29 @@ export const Stage1Extract: React.FC = () => {
                   <span>Model: <strong>{activeRun.model}</strong></span>
                   <span>·</span>
                   <span>Time: <strong>{activeRun.capturedAt}</strong></span>
+                  {activeRun.source && (
+                    <>
+                      <span>·</span>
+                      <span>
+                        Source:{' '}
+                        <strong className={activeRun.source === 'gemini_api' ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}>
+                          {({
+                            gemini_api: 'Gemini API',
+                            deterministic_parser: 'Deterministic parser (no API key)',
+                            deterministic_after_api_error: 'Deterministic parser (Gemini call failed)',
+                            local_offline: 'Deterministic parser (server unreachable)',
+                            recorded: 'Recorded replay',
+                          } as Record<string, string>)[activeRun.source] ?? activeRun.source}
+                        </strong>
+                      </span>
+                    </>
+                  )}
                 </div>
+                {activeRun.apiError && (
+                  <div className="text-[11px] text-amber-700 dark:text-amber-300 mt-1 font-mono">
+                    Gemini error: {activeRun.apiError}
+                  </div>
+                )}
               </div>
             </div>
 

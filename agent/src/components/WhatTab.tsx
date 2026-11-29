@@ -4,7 +4,10 @@ import type { ScenarioVariantId } from '../types/agent';
 import { FileText, CheckCircle2, Shield, AlertOctagon, Network, Building, Lock } from 'lucide-react';
 
 export const WhatTab: React.FC = () => {
-  const { variantId, setVariantId, clauseText, highlightedQuote } = useAgent();
+  const { variantId, setVariantId, clauseText, highlightedQuote, applyEditedClause } = useAgent();
+  const [editing, setEditing] = React.useState(false);
+  const [draft, setDraft] = React.useState(clauseText);
+  React.useEffect(() => { if (!editing) setDraft(clauseText); }, [clauseText, editing]);
 
   const variants: { id: ScenarioVariantId; label: string; desc: string }[] = [
     {
@@ -73,10 +76,42 @@ export const WhatTab: React.FC = () => {
                 Source Document: {variantId}.txt
               </span>
             </div>
-            <span className="text-[11px] font-mono text-slate-400">UTF-8 Plaintext</span>
+            {editing ? (
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => { setDraft(clauseText); setEditing(false); }}
+                  className="px-2 py-0.5 text-[11px] rounded border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={() => { applyEditedClause(draft); setEditing(false); }}
+                  className="px-2 py-0.5 text-[11px] font-semibold rounded bg-indigo-600 hover:bg-indigo-700 text-white"
+                >
+                  Apply edits
+                </button>
+              </div>
+            ) : (
+              <button
+                onClick={() => setEditing(true)}
+                className="px-2 py-0.5 text-[11px] rounded border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
+              >
+                Edit clause
+              </button>
+            )}
           </div>
 
-          <div className="p-4 flex-1 overflow-y-auto max-h-[640px] font-mono text-xs leading-relaxed text-slate-700 dark:text-slate-300 whitespace-pre-wrap select-text">
+          {editing && (
+            <textarea
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              spellCheck={false}
+              aria-label="Clause text"
+              className="p-4 flex-1 min-h-[480px] max-h-[640px] font-mono text-xs leading-relaxed bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500 resize-y"
+            />
+          )}
+
+          <div hidden={editing} className="p-4 flex-1 overflow-y-auto max-h-[640px] font-mono text-xs leading-relaxed text-slate-700 dark:text-slate-300 whitespace-pre-wrap select-text">
             {highlightedQuote && clauseText.includes(highlightedQuote.quote) ? (
               <div>
                 {clauseText.split(highlightedQuote.quote).map((part, index, arr) => (

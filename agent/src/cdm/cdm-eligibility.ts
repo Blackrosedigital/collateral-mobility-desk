@@ -104,7 +104,13 @@ export function evaluateEligibility(spec: EligibleCollateralSpecification, a: As
     if (r.pass) {
       if (!ec.treatment.isIncluded) return { eligible: false, matchedIndex: i, haircut: null, concentrationCap: null, trace, unsupported };
       const pl = ec.treatment.concentrationLimit?.find(l => l.percentageLimit)?.percentageLimit?.upperBound?.number ?? null;
-      return { eligible: true, matchedIndex: i, haircut: ec.treatment.valuationTreatment?.haircutPercentage ?? 0, concentrationCap: pl, trace, unsupported };
+      const h = ec.treatment.valuationTreatment?.haircutPercentage;
+      if (h === undefined || h === null || Number.isNaN(h)) {
+        // Never default a missing valuation to 0% haircut.
+        trace.push(`✗ criteria[${i}] has no stated valuation percentage — asset not accepted`);
+        return { eligible: false, matchedIndex: i, haircut: null, concentrationCap: null, trace, unsupported };
+      }
+      return { eligible: true, matchedIndex: i, haircut: h, concentrationCap: pl, trace, unsupported };
     }
   }
   return { eligible: false, matchedIndex: null, haircut: null, concentrationCap: null, trace, unsupported };

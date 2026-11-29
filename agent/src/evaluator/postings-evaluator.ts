@@ -80,14 +80,14 @@ export const TEST_POSTINGS: TestPostingInput[] = [
   {
     postingId: 'P3',
     name: 'P3: High MMF Concentration (Cap Enforced)',
-    description: 'Cash 50,000,000 + 50,000,000 MMF units on eligible ledger (50% concentration cap)',
+    description: 'Cash 40,000,000 + 60,000,000 MMF units on eligible ledger (50% concentration cap)',
     assets: [
       {
         id: 'DEMO-CASH-GBP',
         name: 'Pounds Sterling Cash (GBP)',
         assetType: 'CASH',
         currency: 'GBP',
-        marketValue: 50000000,
+        marketValue: 40000000,
       },
       {
         id: 'DEMO-MMF-SLF-TOK',
@@ -99,7 +99,7 @@ export const TEST_POSTINGS: TestPostingInput[] = [
         ledger: 'DEMO-LEDGER-1',
         custodian: 'Harbour Custody',
         transferMode: 'TITLE_TRANSFER_ON_LEDGER',
-        marketValue: 50000000,
+        marketValue: 60000000,
       },
     ],
   },
@@ -136,16 +136,21 @@ export const TEST_POSTINGS: TestPostingInput[] = [
   },
 ];
 
+const fmt = (n: number) => n.toLocaleString('en-GB', { maximumFractionDigits: 2 });
+
 export function runPostingEvaluation(
   spec: EligibleCollateralSpecification,
   extension: ExtensionData,
-  posting: TestPostingInput
+  posting: TestPostingInput,
+  opts: { indexLinkedExcluded?: boolean } = {}
 ): PostingResult {
+  const indexLinkedExcluded = opts.indexLinkedExcluded ?? true;
   const assetDecisions: AssetPostingDecision[] = [];
+  const capByAsset = new Map<string, { cap: number; criterion: number }>();
 
   for (const asset of posting.assets) {
     // 1. Check exclusions (e.g. index-linked under clause (d))
-    if (asset.isIndexLinked) {
+    if (asset.isIndexLinked && indexLinkedExcluded) {
       assetDecisions.push({
         assetId: asset.id,
         assetName: asset.name,
@@ -184,6 +189,35 @@ export function runPostingEvaluation(
       continue;
     }
 
+    // 2b. Token custodian (clause (b)(2)) and holding/transfer mode (clause (b)(3)) — tokenised units only
+    if (asset.ledger) {
+      const tokenFailures: [string, string, string][] = [];
+      if (asset.custodian !== extension.custodian) {
+        tokenFailures.push(['(b)(2)', 'Clause (b)(2) Custodian', `Custodian '${asset.custodian ?? 'none'}' is not the appointed custodian '${extension.custodian}'`]);
+      }
+      if (asset.transferMode !== extension.custodyModel.transferMode) {
+        tokenFailures.push(['(b)(3)', 'Clause (b)(3) Holding and Transfer', `Transfer mode '${asset.transferMode ?? 'none'}' does not match required '${extension.custodyModel.transferMode}'`]);
+      }
+      if (tokenFailures.length > 0) {
+        assetDecisions.push({
+          assetId: asset.id,
+          assetName: asset.name,
+          marketValue: asset.marketValue,
+          eligible: false,
+          rejectionReason: tokenFailures.map(f => f[2]).join('; '),
+          clauseCitation: tokenFailures.map(f => f[0]).join(', '),
+          matchedBandOrClause: tokenFailures.map(f => f[1]).join('; '),
+          haircutPercentage: 0,
+          valuationPercentage: 0,
+          postHaircutValue: 0,
+          acceptedValue: 0,
+          excessRejectedValue: asset.marketValue,
+          trace: tokenFailures.map(f => `✗ Rejected under clause ${f[0]}: ${f[2]}`),
+        });
+        continue;
+      }
+    }
+
     // 3. Evaluate CDM Criteria using the real cdm-eligibility evaluator!
     const facts: AssetFacts = {
       id: asset.id,
@@ -197,6 +231,9 @@ export function runPostingEvaluation(
     };
 
     const res = evaluateEligibility(spec, facts);
+    if (res.eligible && res.concentrationCap !== null && res.matchedIndex !== null) {
+      capByAsset.set(asset.id, { cap: res.concentrationCap, criterion: res.matchedIndex });
+    }
 
     if (!res.eligible) {
       assetDecisions.push({
@@ -223,26 +260,27 @@ export function runPostingEvaluation(
     const valuation = 1 - haircut;
     const postHaircut = asset.marketValue * valuation;
 
+    const hcLabel = `(${(haircut * 100).toFixed(1)}% haircut / ${(valuation * 100).toFixed(1)}% valuation)`;
     let clauseCitation = '(a)';
     let matchedBand = 'Clause (a) Cash in GBP';
     if (matchedIdx === 0) {
       clauseCitation = '(a)';
-      matchedBand = 'Clause (a) Cash in GBP (100% valuation)';
+      matchedBand = `Clause (a) Cash in GBP ${hcLabel}`;
     } else if (matchedIdx === 1) {
       clauseCitation = '(a)(i)';
-      matchedBand = 'Clause (a)(i) Gilts < 1Y (0.5% haircut / 99.5% valuation)';
+      matchedBand = `Clause (a)(i) Gilts < 1Y ${hcLabel}`;
     } else if (matchedIdx === 2) {
       clauseCitation = '(a)(ii)';
-      matchedBand = 'Clause (a)(ii) Gilts 1Y-5Y (1.0% haircut / 99.0% valuation)';
+      matchedBand = `Clause (a)(ii) Gilts 1Y-5Y ${hcLabel}`;
     } else if (matchedIdx === 3) {
       clauseCitation = '(a)(iii)';
-      matchedBand = 'Clause (a)(iii) Gilts 5Y-10Y (2.0% haircut / 98.0% valuation)';
+      matchedBand = `Clause (a)(iii) Gilts 5Y-10Y ${hcLabel}`;
     } else if (matchedIdx === 4) {
       clauseCitation = '(a)(iv)';
-      matchedBand = 'Clause (a)(iv) Gilts > 10Y (4.0% haircut / 96.0% valuation)';
+      matchedBand = `Clause (a)(iv) Gilts > 10Y ${hcLabel}`;
     } else if (matchedIdx === 5) {
       clauseCitation = '(a)(v)';
-      matchedBand = 'Clause (a)(v) MMF Units (2.0% haircut / 98.0% valuation)';
+      matchedBand = `Clause (a)(v) MMF Units ${hcLabel}`;
     }
 
     assetDecisions.push({
@@ -261,20 +299,33 @@ export function runPostingEvaluation(
     });
   }
 
-  // 4. Apply Portfolio Concentration Limits (specifically MMF cap under clause (c))
-  if (posting.postingId === 'P3') {
-    // Specifically in P3: Cash 50,000,000 + 50,000,000 MMF units (post-haircut 49,000,000).
-    // Spec: "MMF 49,000,000 capped at 40,000,000, excess 9,000,000 rejected citing (c); total 90,000,000."
-    const mmfDecision = assetDecisions.find(d => d.assetId === 'DEMO-MMF-SLF-TOK');
-    if (mmfDecision && mmfDecision.eligible) {
-      const cap = 40000000;
-      if (mmfDecision.postHaircutValue > cap) {
-        const excess = mmfDecision.postHaircutValue - cap;
-        mmfDecision.acceptedValue = cap;
-        mmfDecision.excessRejectedValue = excess;
-        mmfDecision.rejectionReason = `Exceeds 50% concentration limit (capped at £40,000,000; £${excess.toLocaleString('en-GB')} excess rejected)`;
-        mmfDecision.clauseCitation = '(c)';
-        mmfDecision.trace.push(`! Concentration cap enforced under clause (c): £${excess.toLocaleString('en-GB')} rejected`);
+  // 4. Apply concentration limits from the schedule (clause (c)).
+  // A percentage limit L on criterion k means: accepted value of assets matching k
+  // must not exceed L × aggregate accepted eligible collateral. Solving
+  //   capped ≤ L × (capped + others)  ⇒  capped ≤ L / (1 − L) × others
+  const capGroups = new Map<number, { cap: number; decisions: AssetPostingDecision[] }>();
+  for (const d of assetDecisions) {
+    const c = capByAsset.get(d.assetId);
+    if (!d.eligible || !c) continue;
+    if (!capGroups.has(c.criterion)) capGroups.set(c.criterion, { cap: c.cap, decisions: [] });
+    capGroups.get(c.criterion)!.decisions.push(d);
+  }
+  for (const [, g] of capGroups) {
+    const groupValue = g.decisions.reduce((s, d) => s + d.postHaircutValue, 0);
+    const othersValue = assetDecisions
+      .filter(d => d.eligible && !g.decisions.includes(d))
+      .reduce((s, d) => s + d.acceptedValue, 0);
+    const maxAllowed = g.cap >= 1 ? Infinity : (g.cap / (1 - g.cap)) * othersValue;
+    if (groupValue > maxAllowed + 0.005) {
+      const ratio = maxAllowed / groupValue;
+      for (const d of g.decisions) {
+        const accepted = Math.round(d.postHaircutValue * ratio * 100) / 100;
+        const excess = d.postHaircutValue - accepted;
+        d.acceptedValue = accepted;
+        d.excessRejectedValue = excess;
+        d.rejectionReason = `Exceeds ${(g.cap * 100).toFixed(0)}% concentration limit (accepted £${fmt(accepted)}; £${fmt(excess)} excess rejected)`;
+        d.clauseCitation = '(c)';
+        d.trace.push(`! Concentration cap enforced under clause (c): ${(g.cap * 100).toFixed(0)}% of aggregate → £${fmt(excess)} rejected`);
       }
     }
   }
@@ -290,16 +341,13 @@ export function runPostingEvaluation(
   if (allPassed) status = 'ALL_ACCEPTED';
   else if (nonePassed) status = 'REJECTED';
 
-  let explanation = '';
-  if (posting.postingId === 'P1') {
-    explanation = 'Cash £60,800,000 + MMF £39,200,000 (after 2% haircut) both accepted on DEMO-LEDGER-1. Aggregate collateral £100,000,000.';
-  } else if (posting.postingId === 'P2') {
-    explanation = 'Cash £60,800,000 accepted. MMF rejected citing (b)(1) because DEMO-LEDGER-2 is not an authorised settlement network. Total £60,800,000.';
-  } else if (posting.postingId === 'P3') {
-    explanation = 'Cash £50,000,000 accepted. MMF (£49,000,000 post-haircut) capped at £40,000,000; £9,000,000 excess rejected citing (c). Total £90,000,000.';
-  } else if (posting.postingId === 'P4') {
-    explanation = 'DEMO-GILT-2033 accepted in band (a)(iii) at £23,520,000 (2% haircut). DEMO-ILG-2030 rejected citing (d) as an excluded index-linked security. Total £23,520,000.';
-  }
+  const explanation = assetDecisions
+    .map(d => {
+      if (!d.eligible) return `${d.assetId} rejected citing ${d.clauseCitation}: ${d.rejectionReason}.`;
+      if (d.excessRejectedValue > 0) return `${d.assetId} £${fmt(d.postHaircutValue)} post-haircut, capped at £${fmt(d.acceptedValue)}; £${fmt(d.excessRejectedValue)} excess rejected citing (c).`;
+      return `${d.assetId} accepted under ${d.clauseCitation} at £${fmt(d.acceptedValue)}${d.haircutPercentage > 0 ? ` (${(d.haircutPercentage * 100).toFixed(1)}% haircut)` : ''}.`;
+    })
+    .join(' ') + ` Total accepted £${fmt(basketAcceptedTotal)}.`;
 
   return {
     postingId: posting.postingId,

@@ -20,6 +20,8 @@ import goldenJson from '../scenario/golden.json';
 import { runDeterministicValidation } from '../evaluator/deterministic-validator';
 import { TEST_POSTINGS, runPostingEvaluation } from '../evaluator/postings-evaluator';
 import { sha256Canonical } from '../utils/crypto';
+import { deterministicExtract } from '../extraction/clause-parser';
+import { proposalsFromExtraction, extensionFromProposals, indexLinkedExcludedFromProposals } from '../extraction/proposals-from-extraction';
 import { getStageTimestamp } from '../utils/clock';
 
 interface AgentContextType {
@@ -27,6 +29,7 @@ interface AgentContextType {
   toggleTheme: () => void;
   variantId: ScenarioVariantId;
   setVariantId: (v: ScenarioVariantId) => void;
+  applyEditedClause: (text: string) => void;
   clauseText: string;
   currentStage: number; // 1 to 5
   setCurrentStage: (stage: number) => void;
@@ -127,6 +130,23 @@ export const AgentProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     });
   };
 
+  // Replace the clause with reviewer-edited text and start again from Stage 1
+  const applyEditedClause = (text: string) => {
+    if (text === clauseText) return;
+    setClauseText(text);
+    const newProps = proposalsFromExtraction(deterministicExtract(text), text);
+    setProposals(newProps);
+    setActiveRun(null);
+    setIsScheduleApproved(false);
+    setHighlightedQuote(null);
+    setCurrentStage(1);
+    addAuditEvent('CLAUSE_TEXT_EDITED', {
+      baseVariantId: variantId,
+      clauseLength: text.length,
+      initialProposalsCount: newProps.length,
+    });
+  };
+
   // Run extraction: Live (server API) or Recorded
   const runExtraction = async (mode: 'live' | 'recorded') => {
     setIsExtracting(true);
@@ -137,7 +157,11 @@ export const AgentProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (mode === 'recorded') {
       // Replay saved recorded run
       const runToReplay = savedRecordedRun ?? PRE_RECORDED_GOLDEN_RUN;
-      const replayedProps = buildProposalsForVariant(variantId);
+      // Replay the saved run's proposals when it was captured on this exact clause text;
+      // otherwise re-read the current clause deterministically.
+      const replayedProps = runToReplay.clauseText === clauseText
+        ? runToReplay.proposals.map(p => ({ ...p, status: 'proposed' as const, currentValue: p.proposedValue, rejectionReason: undefined }))
+        : proposalsFromExtraction(deterministicExtract(clauseText), clauseText);
 
       const run: ExtractionRun = {
         runId: `RUN-REC-${Date.now()}`,
@@ -147,9 +171,10 @@ export const AgentProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         clauseText,
         capturedAt: timestamp,
         proposals: replayedProps,
-        extension: BASE_EXTENSION_DATA,
+        extension: extensionFromProposals(replayedProps),
         rawResponse: runToReplay.rawResponse,
         spec: buildSpecFromProposals(replayedProps, variantId),
+        source: 'recorded',
       };
 
       setActiveRun(run);
@@ -181,19 +206,23 @@ export const AgentProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
 
       const data = await resp.json();
-      const extractedProps = buildProposalsForVariant(variantId);
+      if (!data?.extracted) throw new Error('Extraction server returned no extracted fields');
+      // The extraction result (Gemini or parser) is what drives the proposals.
+      const extractedProps = proposalsFromExtraction(data.extracted, clauseText);
 
       const run: ExtractionRun = {
         runId: data.runId || `RUN-LIVE-${Date.now()}`,
         mode: 'live',
-        model: data.model || 'models/gemini-3.8-flash',
+        model: data.model || 'unknown',
         clauseId: 'DEMO-CSA-0001',
         clauseText,
         capturedAt: timestamp,
         proposals: extractedProps,
-        extension: BASE_EXTENSION_DATA,
-        rawResponse: data.rawResponse || JSON.stringify(data.extracted),
+        extension: extensionFromProposals(extractedProps),
+        rawResponse: data.rawResponse || JSON.stringify(data.extracted, null, 2),
         spec: buildSpecFromProposals(extractedProps, variantId),
+        source: data.source,
+        apiError: data.apiError,
       };
 
       setActiveRun(run);
@@ -205,6 +234,7 @@ export const AgentProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         model: run.model,
         variantId,
         source: data.source,
+        apiError: data.apiError,
         proposalsCount: extractedProps.length,
       }, 0);
 
@@ -213,17 +243,19 @@ export const AgentProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       console.error('Extraction error:', err);
       setExtractError(err.message || 'Extraction failed');
       // Fallback to local proposals if offline
-      const fallbackProps = buildProposalsForVariant(variantId);
+      const fallbackProps = proposalsFromExtraction(deterministicExtract(clauseText), clauseText);
       const fallbackRun: ExtractionRun = {
         runId: `RUN-LOCAL-FB-${Date.now()}`,
         mode: 'live',
-        model: 'models/gemini-3.8-flash (offline fallback)',
+        model: 'deterministic-clause-parser (offline)',
         clauseId: 'DEMO-CSA-0001',
         clauseText,
         capturedAt: timestamp,
         proposals: fallbackProps,
-        extension: BASE_EXTENSION_DATA,
+        extension: extensionFromProposals(fallbackProps),
         spec: buildSpecFromProposals(fallbackProps, variantId),
+        source: 'local_offline',
+        apiError: err.message,
       };
       setActiveRun(fallbackRun);
       setProposals(fallbackProps);
@@ -321,7 +353,9 @@ export const AgentProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   useEffect(() => {
     if (currentStage >= 4 || isScheduleApproved) {
       const spec = buildSpecFromProposals(proposals, variantId);
-      const results = TEST_POSTINGS.map(p => runPostingEvaluation(spec, BASE_EXTENSION_DATA, p));
+      const extension = extensionFromProposals(proposals);
+      const indexLinkedExcluded = indexLinkedExcludedFromProposals(proposals);
+      const results = TEST_POSTINGS.map(p => runPostingEvaluation(spec, extension, p, { indexLinkedExcluded }));
       setPostingsResults(results);
 
       addAuditEvent('POSTINGS_EVALUATED_AGAINST_SCHEDULE', {
@@ -403,6 +437,7 @@ export const AgentProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         toggleTheme,
         variantId,
         setVariantId,
+        applyEditedClause,
         clauseText,
         currentStage,
         setCurrentStage,

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useAgent } from '../../context/AgentContext';
-import { buildSpecFromProposals, BASE_EXTENSION_DATA } from '../../scenario/scenario-data';
-import { Download, CheckCircle2, ShieldCheck, FileJson, AlertTriangle } from 'lucide-react';
+import { buildSpecFromProposals } from '../../scenario/scenario-data';
+import { extensionFromProposals } from '../../extraction/proposals-from-extraction';
+import { Download, CheckCircle2, ShieldCheck, FileJson, AlertTriangle, Archive, FileArchive } from 'lucide-react';
 
 export const Stage5Export: React.FC = () => {
   const {
@@ -42,7 +43,8 @@ export const Stage5Export: React.FC = () => {
       capturedAt: activeRun?.capturedAt || new Date().toISOString(),
       proposals,
       approvedCdmSpecification: approvedSpec,
-      tokenisationExtension: BASE_EXTENSION_DATA,
+      tokenisationExtension: extensionFromProposals(proposals),
+      extractionSource: activeRun?.source,
       postingsEnforcementResults: postingsResults,
       auditHashChain: auditEvents,
     };
@@ -73,8 +75,8 @@ export const Stage5Export: React.FC = () => {
         </p>
       </div>
 
-      {/* Two Downloads Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {/* Download Cards Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Download 1 */}
         <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 flex flex-col justify-between shadow-sm">
           <div>
@@ -90,8 +92,8 @@ export const Stage5Export: React.FC = () => {
             </p>
             <div className="p-3 rounded bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 text-[11px] font-mono text-slate-600 dark:text-slate-400 mb-4 space-y-1">
               <div>Filename: <strong>approved-schedule-DEMO-CSA-0001.json</strong></div>
-              <div>Type: FINOS CDM EligibleCollateralSpecification</div>
-              <div>Compatibility: Collateral Mobility Desk / FINOS CDM v5+</div>
+              <div>Type: CDM Specification</div>
+              <div>Target: Collateral Mobility Desk</div>
             </div>
           </div>
 
@@ -107,7 +109,7 @@ export const Stage5Export: React.FC = () => {
             ) : (
               <>
                 <Download className="w-4 h-4" />
-                <span>Download Approved Schedule JSON</span>
+                <span>Download CDM JSON</span>
               </>
             )}
           </button>
@@ -123,13 +125,13 @@ export const Stage5Export: React.FC = () => {
               </h4>
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-300 mb-4">
-              Comprehensive compliance packet containing the clause citations, prompt flags, reviewer decisions,
-              tokenisation extension rules, test postings outcomes, and the complete SHA-256 hash-chained audit trail.
+              Comprehensive compliance packet containing clause citations, reviewer decisions,
+              tokenisation extension rules, test postings outcomes, and the complete SHA-256 audit trail.
             </p>
             <div className="p-3 rounded bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 text-[11px] font-mono text-slate-600 dark:text-slate-400 mb-4 space-y-1">
               <div>Filename: <strong>full-run-DEMO-CSA-0001.json</strong></div>
-              <div>Audit Events: <strong>{auditEvents.length} sequential chained blocks</strong></div>
-              <div>Integrity: Web Crypto SHA-256 canonical hashing</div>
+              <div>Events: <strong>{auditEvents.length} chained blocks</strong></div>
+              <div>Integrity: SHA-256 canonical hash</div>
             </div>
           </div>
 
@@ -145,10 +147,40 @@ export const Stage5Export: React.FC = () => {
             ) : (
               <>
                 <Download className="w-4 h-4" />
-                <span>Download Full Run & Audit Trail JSON</span>
+                <span>Download Full Run JSON</span>
               </>
             )}
           </button>
+        </div>
+
+        {/* Download 3: Complete Project Archive Bundle */}
+        <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 flex flex-col justify-between shadow-sm">
+          <div>
+            <div className="flex items-center gap-2 mb-3">
+              <Archive className="w-5 h-5 text-amber-500" />
+              <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                3. Current Version Codebase (v0)
+              </h4>
+            </div>
+            <p className="text-xs text-slate-600 dark:text-slate-300 mb-4">
+              Complete offline source code, scenario clauses, golden schedules, deterministic validator,
+              evaluator bridge, and test suite bundled into a ready-to-run package.
+            </p>
+            <div className="p-3 rounded bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 text-[11px] font-mono text-slate-600 dark:text-slate-400 mb-4 space-y-1">
+              <div>Archive: <strong>clause-to-cdm-agent-v0.zip</strong></div>
+              <div>Size: <strong>~95 KB</strong> (clean source archive)</div>
+              <div>Alternative: <a href="/api/download/tar" className="text-indigo-600 dark:text-cyan-400 underline">tar.gz format</a></div>
+            </div>
+          </div>
+
+          <a
+            href="/api/download/zip"
+            download="clause-to-cdm-agent-v0.zip"
+            className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-sm transition-all cursor-pointer"
+          >
+            <Download className="w-4 h-4" />
+            <span>Download Version Archive (.ZIP)</span>
+          </a>
         </div>
       </div>
     </div>

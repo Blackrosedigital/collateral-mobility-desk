@@ -108,7 +108,7 @@
               "AssetMaturity": {
                 "maturityRange": {
                   "lowerBound": {
-                    "inclusive": false,
+                    "inclusive": true,
                     "period": {
                       "period": "Y",
                       "periodMultiplier": 1

@@ -17,12 +17,12 @@ Every stage commits a file the next stage reads:
 ## Repo layout
 
 - `desk/` — the Collateral Mobility Desk app (React + Vite + Express, exported from AI Studio). The cdm-collateral-mapper lives inside it at `desk/src/mapper/`; the schedule import verifier at `desk/src/cdm/import/`.
-- `agent/` — Clause-to-CDM agent (React + Vite + Express), snapshot of `Blackrosedigital/Clause-to-CDM-Agent-Prtotype` at commit b1ce2ce
+- `agent/` — Clause-to-CDM agent v0.2 (React + Vite + Express), from the `clause-to-cdm-agent-v0.2` export. Tests: `npm test` in `agent/` (71 checks in `tests/logic.test.ts`).
 - `extension/` — tokenisation extension, kept apart from CDM (today it lives at `desk/src/cdm/extension/`)
 - `evals/` — eval sets and expected outputs (not yet created)
 - `docs/` — `intent.md`, `spec.md`, `plan.md`, review records
 
-Neither app has an automated test suite yet. Update this list as the repo grows.
+The Desk and mapper have no automated tests yet. Update this list as the repo grows.
 
 ## Rules that are never broken
 
@@ -54,7 +54,7 @@ Open items from connecting the agent and the mapper:
 
 ## Checks before every commit
 
-- All tests pass in `desk/`, `mapper/` and `agent/`.
+- All tests pass in `desk/` and `agent/` (`npm test`).
 - CDM output validates against the model's rules and the `finos-cdm` Python package.
 - All five FINOS sample schedules still validate.
 - Divergence tests and tamper tests on the schedule export pass.

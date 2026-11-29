@@ -57,7 +57,7 @@ export const PresentModeOverlay: React.FC<PresentModeOverlayProps> = ({ onSelect
       tab: 'HOW' as const,
       stage: 4,
       talkingPoint:
-        'Once approved, the schedule is executed by the real cdm-eligibility evaluator against test deliveries: P1 accepts cash and MMF on DEMO-LEDGER-1; P2 rejects MMF on DEMO-LEDGER-2; P3 caps MMF at £40m; P4 excludes index-linked gilts.',
+        'Once approved, the schedule is executed by the real cdm-eligibility evaluator against test deliveries: P1 accepts cash and MMF on DEMO-LEDGER-1; P2 rejects MMF on DEMO-LEDGER-2; P3 caps MMF at 50% of the basket (£40m of £58.8m accepted); P4 excludes index-linked gilts.',
     },
     {
       num: 6,
