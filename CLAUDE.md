@@ -4,6 +4,23 @@ A desk that lets a buy-side firm meet a variation margin (VM) call with tokenise
 
 Read `intent.md` before any work. It is the source of truth for scope. If a request falls outside it, stop and say so.
 
+## Engineering playbook
+
+This repo follows the Black Rose Digital engineering playbook (`Blackrosedigital/engineering-playbook`, private).
+
+- **Where it is:** clone it beside this repo as `../engineering-playbook`. If it is not there, read files with `gh api repos/Blackrosedigital/engineering-playbook/contents/<path> --jq .content | base64 -d`. Never copy playbook files into this repo.
+- **Read before acting:** `README.md`, the `playbook/` file for the area you are working in, and this product's annex, `annexes/collateral-mobility-desk.md`.
+- **Precedence:** the playbook sets the floor. This file and the annex may be stricter, never looser.
+- **Agents:** `.claude/agents/` holds the six shared agents (architect, security, code-review, testing, devops, compliance). They are synced from the playbook; do not edit them here.
+- **Three gates, all approved by Christopher:** design (architect, security), merge (code-review, testing, security), release (devops, compliance).
+- **Records:** ADRs in `docs/adr/`, threat models in `docs/security/`, compliance checklists in `docs/compliance/`, runbooks in `docs/runbooks/`.
+
+### Commands
+
+- Install: `npm install` in `desk/` and in `agent/`
+- Lint: `npm run lint` in `desk/` and `agent/` (type check)
+- Test: `npm test` in `desk/` and `agent/`
+
 ## How work flows here
 
 Every stage commits a file the next stage reads:
